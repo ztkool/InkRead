@@ -15,6 +15,7 @@
     "start:built": "node scripts/start.cjs",
     "dist": "npm run build && electron-builder",
     "dist:mac": "npm run build && electron-builder --mac dmg --x64",
+    "dist:mac:arm64": "npm run build && electron-builder --mac dmg --arm64",
     "dist:win": "npm run build && electron-builder --win nsis --x64",
     "test": "node --test",
     "smoke": "npm run build && node scripts/smoke.cjs"

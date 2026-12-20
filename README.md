@@ -59,8 +59,9 @@ npm run build       # 类型检查 + 渲染层构建
 npm run test        # Node 单元测试（配置、文件管理、文件服务、数据库、主题存储）
 npm run smoke       # Electron + Playwright 冒烟测试与截图
 npm run start:built # 跳过构建，直接启动现有产物
-npm run dist:mac    # 构建并打包 macOS x64 DMG（输出到 release/）
-npm run dist:win    # 构建并打包 Windows x64 NSIS 安装包（输出到 release/）
+npm run dist:mac        # 构建并打包 macOS x64 DMG（输出到 release/）
+npm run dist:mac:arm64  # 构建并打包 macOS Apple Silicon arm64 DMG（输出到 release/）
+npm run dist:win        # 构建并打包 Windows x64 NSIS 安装包（输出到 release/）
 ```
 
 `npm run smoke` 需要可用的图形环境，默认把验证截图写到系统临时目录；可用 `MD_READER_SCREENSHOT_DIR=/some/path` 指定输出目录。
@@ -72,14 +73,15 @@ npm run dist:win    # 构建并打包 Windows x64 NSIS 安装包（输出到 rel
 项目使用 electron-builder 打包，配置见 `electron-builder.yml`，产物输出到 `release/`：
 
 ```bash
-npm run dist:mac   # macOS x64：release/InkRead-1.0.0-x64.dmg
-npm run dist:win   # Windows x64：release/InkRead-Setup-1.0.0-x64.exe
+npm run dist:mac        # macOS x64：release/InkRead-1.0.0-x64.dmg
+npm run dist:mac:arm64  # macOS arm64：release/InkRead-1.0.0-arm64.dmg
+npm run dist:win        # Windows x64：release/InkRead-Setup-1.0.0-x64.exe
 ```
 
-- **macOS DMG**：应用包名为 `InkRead.app`，`appId` 为 `local.moread.markdown-reader`；DMG 内含 `InkRead.app` 与 `Applications` 快捷方式。当前为未签名构建（无 Developer ID），本机构建直接运行正常；对外分发时 Gatekeeper 会提示未验证开发者，正式发布需要代码签名与公证。
+- **macOS DMG**：按 CPU 架构提供 x64 与 Apple Silicon arm64 两个 DMG；应用包名为 `InkRead.app`，`appId` 为 `local.moread.markdown-reader`，DMG 内含 `InkRead.app` 与 `Applications` 快捷方式。未使用 Developer ID 签名与公证；arm64 构建采用 ad-hoc 签名（Apple Silicon 运行所必需，electron-builder 打包时自动完成），当前 release 中的 x64 构建为未签名。本机构建直接运行正常；对外分发时 Gatekeeper 会提示未验证开发者，正式发布需要代码签名与公证。
 - **Windows EXE**：NSIS 辅助安装器（可改安装目录、创建桌面与开始菜单快捷方式、卸载保留用户数据）。可在 macOS 上直接交叉构建，无需 Wine；electron-builder 26 使用 JS `resedit` 写入图标与版本信息。当前未签名，安装时 SmartScreen 会提示未知发布者；本机没有 Windows / Wine，安装器已完成结构、哈希、图标与元数据校验，但尚未做 Windows 真机启动验证。
 - **打包内容**：生产依赖只保留 `sql.js`（主进程数据库）；React、Milkdown、Mermaid、CodeMirror 等渲染层依赖由 Vite 打入 `dist/renderer/`，因此归入 `devDependencies`。`app.asar` 内含 `electron/`、`dist/renderer/`、默认主题种子 `src/themes/defaults/{light,dark}`、`src/themes/part-scopes.json`、运行图标与 `sql.js`。
-- 当前仅产出 x64 安装包；需要 Apple Silicon 版本时可在 arm64 环境运行 `electron-builder --mac dmg --arm64`。
+- macOS 同时产出 x64 与 arm64 两个 DMG，arm64 可在 x64 主机上交叉构建；Windows 产出 x64 安装包。
 - `release/` 为构建产物目录，校验值见 `release/SHA256SUMS.txt`。
 
 ### 启停脚本
@@ -303,7 +305,7 @@ SmartMarkdownReader/
 ├── THEMES.md             # 主题包格式、部件 ID 与覆盖规则
 ├── electron-builder.yml  # macOS DMG / Windows NSIS 打包配置
 ├── dist/renderer/        # 构建产物
-├── release/              # 安装包产物（dmg / exe / blockmap）
+├── release/              # 安装包产物（x64 / arm64 dmg、exe、blockmap）
 ├── package.json
 └── vite.config.mts
 ```
@@ -315,5 +317,5 @@ SmartMarkdownReader/
 - 文件管理操作仅作用于已打开的文件夹内；移动或复制单个文章时不会自动改写正文中的相对路径，文章内依赖相对目录的图片 / 链接可能失效。
 - 复制 / 剪切使用应用内文件剪贴板，不写入系统剪贴板，也不能粘贴到外部文件管理器；跨文件夹移动通过本次打开的应用完成。
 - 原生文件选择对话框，以及拖放、菜单快捷键等桌面交互依赖 Electron 运行时；自动化冒烟测试覆盖了欢迎页、中英文切换与菜单同步、关于弹窗、设置页签、旧版主题目录迁移、默认主题释放与主题切换、已安装主题导入与只读行为、用户主题保存 / 修改 / 重命名、全局主题与按区域覆盖、默认所见即所得编辑与写回、编辑区右键格式菜单、原格式 / 视图格式切换、自动保存、手动保存、本地草稿缓存与异常退出恢复、未保存页签关闭确认、全局阅读 / 编辑模式切换、YAML frontmatter 保留、文件树、多目录恢复与逐个移除、目录、代码高亮、Mermaid 图表渲染、原生 HTML 渲染与注释隐藏 / 设置开关、本地图片、本地链接、多文档页签切换与关闭、新建 / 重命名 / 移动 / 复制粘贴 / 删除、文件树键盘快捷键、拖拽移动、实时监听、剪贴板、滚动位置与数据库持久化。
-- 当前在 macOS x64 上完成构建与冒烟验证；Windows / Linux 使用相同的跨平台 API，但未在本机实际运行验证。Windows 安装包已在 macOS 上交叉构建并通过结构 / 哈希 / 图标 / 版本元数据校验，尚未在 Windows 真机上安装运行验证；Linux 未打包。
-- 当前 DMG 与 EXE 均未做代码签名：macOS 对外分发需要 Developer ID 签名与公证，Windows 安装时会出现 SmartScreen 未知发布者提示；正式分发前需补充对应证书配置（electron-builder 的 `CSC_LINK` / `CSC_KEY_PASSWORD` 等）。
+- 当前在 macOS x64 上完成构建与冒烟验证；Windows / Linux 使用相同的跨平台 API，但未在本机实际运行验证。Windows 安装包已在 macOS 上交叉构建并通过结构 / 哈希 / 图标 / 版本元数据校验，尚未在 Windows 真机上安装运行验证；Linux 未打包。macOS arm64 包已校验 arm64 架构、ad-hoc 签名、DMG 完整性与包内 `app.asar` 一致性，但本机为 Intel，未在 Apple Silicon 真机启动验证；x64 DMG 已从挂载卷实际启动验证通过。
+- 当前 DMG 未使用 Developer ID 签名与公证：arm64 DMG 为 ad-hoc 签名，当前 x64 DMG 与 Windows EXE 未签名。macOS 对外分发需要 Developer ID 签名与公证，Windows 安装时会出现 SmartScreen 未知发布者提示；正式分发前需补充对应证书配置（electron-builder 的 `CSC_LINK` / `CSC_KEY_PASSWORD` 等）。

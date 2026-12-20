@@ -19,14 +19,13 @@ asar: true
 mac:
   category: public.app-category.productivity
   icon: icon.icns
-  identity: null
+  # Ad-hoc signing: required for arm64 builds to run on Apple Silicon; not a Developer ID.
+  identity: "-"
   hardenedRuntime: false
   gatekeeperAssess: false
   artifactName: InkRead-${version}-${arch}.${ext}
   target:
-    - target: dmg
-      arch:
-        - x64
+    - dmg
 
 dmg:
   title: InkRead ${version}
