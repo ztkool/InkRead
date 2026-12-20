@@ -1,0 +1,31 @@
+/* chrome.shell — 应用外壳 */
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text);
+  --reading-font: var(--markdown-font, var(--font-serif));
+  background:
+    radial-gradient(1100px 560px at 18% -12%, var(--glow), transparent 64%),
+    var(--bg);
+}
+
+.app[data-reading-font='sans'] {
+  --reading-font: var(--font-sans);
+}
+
+.app[data-reading-font='serif'] {
+  --reading-font: var(--font-serif);
+}
+
+.app[data-reading-font='mono'] {
+  --reading-font: var(--font-mono);
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}

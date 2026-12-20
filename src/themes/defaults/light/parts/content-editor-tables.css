@@ -1,0 +1,227 @@
+/* content.editor — Crepe 表格与图片块 */
+.markdown-editor .milkdown .milkdown-table-block {
+  margin: 1.6em 0;
+}
+
+.markdown-editor .milkdown .milkdown-table-block .table-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  background: var(--panel-strong);
+  font-size: 0.9em;
+  line-height: 1.58;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  th,
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  td {
+  min-width: 96px;
+  padding: 0.58em 0.82em;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  th:last-child,
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  td:last-child {
+  border-right: 0;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  tbody
+  tr:last-child
+  td {
+  border-bottom: 0;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  th {
+  color: var(--text);
+  background: var(--surface-2);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  tr[data-is-header='true']
+  th:first-child {
+  border-top-left-radius: 9px;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  tr[data-is-header='true']
+  th:last-child {
+  border-top-right-radius: 9px;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  tbody
+  tr:last-child
+  td:first-child {
+  border-bottom-left-radius: 9px;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  tbody
+  tr:last-child
+  td:last-child {
+  border-bottom-right-radius: 9px;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  tbody
+  tr:not([data-is-header='true']):nth-child(odd)
+  td {
+  background: var(--accent-softer);
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  th
+  p,
+.markdown-editor
+  .milkdown
+  .milkdown-table-block
+  .table-wrapper
+  > table.children
+  td
+  p {
+  margin: 0;
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.markdown-editor .milkdown .ProseMirror img {
+  vertical-align: bottom;
+  max-width: 100%;
+}
+
+.markdown-editor .milkdown .milkdown-image-block {
+  margin: 1.6em 0;
+}
+
+.markdown-editor .milkdown .milkdown-image-block img {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-image-block
+  .image-wrapper
+  .operation
+  > .operation-item {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-sm);
+  opacity: 1;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-image-block
+  .image-wrapper
+  .operation
+  > .operation-item:hover {
+  color: var(--accent-strong);
+  background: var(--panel-strong);
+}
+
+.markdown-editor
+  .milkdown
+  .milkdown-image-block
+  .image-wrapper
+  .operation
+  > .operation-item
+  svg {
+  width: 18px;
+  height: 18px;
+}
+
+.markdown-editor .milkdown .milkdown-image-block .image-wrapper .image-resize-handle {
+  background: var(--accent-soft);
+}
+
+.markdown-editor .milkdown .milkdown-image-block .caption-input {
+  margin: 8px auto 0;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.82em;
+  line-height: 1.5;
+  text-align: center;
+}

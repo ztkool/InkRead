@@ -1,0 +1,52 @@
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-sans: 'Avenir Next', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Songti SC',
+    'Noto Serif SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --bg: #101216;
+  --bg-elevated: #171a20;
+  --panel: #14171c;
+  --panel-strong: #1b1f26;
+  --surface: #181c22;
+  --surface-2: #222730;
+  --text: #eae4d9;
+  --text-soft: #c4beb3;
+  --muted: #928c80;
+  --faint: #6f6b63;
+  --border: #282d36;
+  --border-strong: #353b46;
+  --accent: #de9a5d;
+  --accent-strong: #f0b274;
+  --accent-soft: rgba(222, 154, 93, 0.14);
+  --accent-softer: rgba(222, 154, 93, 0.065);
+  --danger: #e5695e;
+  --danger-soft: rgba(229, 105, 94, 0.13);
+  --danger-button-bg: #e5695e;
+  --danger-button-bg-hover: #f07d72;
+  --danger-button-text: #24100e;
+  --success: #6fc79a;
+  --success-soft: rgba(111, 199, 154, 0.14);
+  --code-bg: #13171d;
+  --code-header: #1a2028;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 20px 55px rgba(0, 0, 0, 0.38);
+  --shadow-sheet: -30px 0 80px rgba(0, 0, 0, 0.5);
+  --glow: rgba(222, 154, 93, 0.07);
+  --selection: rgba(222, 154, 93, 0.24);
+  --scroll-thumb: #343a45;
+
+  --hl-comment: #7f8792;
+  --hl-keyword: #e59a6a;
+  --hl-string: #a5c47a;
+  --hl-number: #d6a36b;
+  --hl-title: #8fb7e6;
+  --hl-type: #c5a0e0;
+  --hl-variable: #d3bca1;
+  --hl-meta: #7f8792;
+  --hl-addition: #6fc79a;
+  --hl-deletion: #e5695e;
+}

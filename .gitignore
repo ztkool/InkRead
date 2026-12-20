@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+.run/
+.DS_Store
+*.log
+*.db
+*.db.tmp
+*.db.corrupt-*
+tests/.tmp/
+tmp/

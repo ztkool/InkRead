@@ -1,0 +1,37 @@
+{
+  "name": "默认浅色",
+  "description": "墨读内置浅色基础配色与默认部件样式",
+  "version": "2.2.0",
+  "seedRevision": 4,
+  "parts": {
+    "base.tokens": ["theme.css"],
+    "base.controls": ["parts/base-controls.css"],
+    "base.brand": ["parts/base-brand.css"],
+    "chrome.shell": ["parts/chrome-shell.css"],
+    "chrome.toolbar": ["parts/chrome-toolbar.css"],
+    "chrome.sidebar": ["parts/chrome-sidebar.css"],
+    "chrome.tabs": ["parts/chrome-tabs.css"],
+    "chrome.workspace": ["parts/chrome-workspace.css", "parts/chrome-workspace-body.css"],
+    "content.welcome": ["parts/content-welcome.css"],
+    "content.reader": ["parts/content-reader.css", "parts/content-reader-back-to-top.css"],
+    "content.markdown": ["parts/content-markdown.css"],
+    "content.editor": [
+      "parts/content-editor-shell.css",
+      "parts/content-editor-toolbar.css",
+      "parts/content-editor-code.css",
+      "parts/content-editor-lists.css",
+      "parts/content-editor-tables.css"
+    ],
+    "content.source-editor": ["parts/content-source-editor.css"],
+    "content.toc": ["parts/content-toc.css"],
+    "content.frontmatter": ["parts/content-frontmatter.css"],
+    "overlay.settings": ["parts/overlay-settings.css", "parts/overlay-theme-settings.css"],
+    "overlay.file-dialog": ["parts/overlay-file-dialog.css", "parts/overlay-dialog-actions.css"],
+    "overlay.unsaved-dialog": ["parts/overlay-unsaved-dialog.css"],
+    "overlay.about-dialog": ["parts/overlay-about-dialog.css"],
+    "overlay.context-menu": ["parts/overlay-context-menu.css"],
+    "overlay.toasts": ["parts/overlay-toasts.css"],
+    "overlay.drop": ["parts/overlay-drop.css"],
+    "system.boot-fatal": ["parts/system-boot-fatal.css"]
+  }
+}

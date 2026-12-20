@@ -1,0 +1,66 @@
+appId: local.moread.markdown-reader
+productName: InkRead
+copyright: Copyright © 2026 ztkool
+
+directories:
+  output: release
+  buildResources: assets/icons
+
+files:
+  - package.json
+  - electron/**/*
+  - dist/renderer/**/*
+  - src/themes/defaults/**/*
+  - src/themes/part-scopes.json
+  - assets/icons/icon.png
+
+asar: true
+
+mac:
+  category: public.app-category.productivity
+  icon: icon.icns
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  artifactName: InkRead-${version}-${arch}.${ext}
+  target:
+    - target: dmg
+      arch:
+        - x64
+
+dmg:
+  title: InkRead ${version}
+  icon: icon.icns
+  iconSize: 128
+  window:
+    width: 560
+    height: 380
+  contents:
+    - x: 130
+      y: 190
+      type: file
+    - x: 430
+      y: 190
+      type: link
+      path: /Applications
+
+win:
+  icon: icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  artifactName: InkRead-Setup-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: InkRead
+  uninstallDisplayName: InkRead
+  installerIcon: icon.ico
+  uninstallerIcon: icon.ico
+  installerHeaderIcon: icon.ico
+  deleteAppDataOnUninstall: false

@@ -1,0 +1,128 @@
+/* chrome.tabs — 文档标签栏 */
+.document-tabs {
+  display: flex;
+  flex: 0 0 40px;
+  min-width: 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+
+.document-tabs-scroll {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.document-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.document-tab {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  max-width: 232px;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.document-tab:hover {
+  background: var(--surface-2);
+}
+
+.document-tab.is-active {
+  color: var(--text);
+  background: var(--bg);
+}
+
+.document-tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.document-tab-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0 4px 0 13px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.document-tab-main svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.document-tab.is-active .document-tab-main svg {
+  color: var(--accent-strong);
+}
+
+.document-tab-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.document-tab-save-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.document-tab-save-dot.is-saving {
+  opacity: 0.55;
+}
+
+.document-tab-save-dot.is-error {
+  background: var(--danger);
+}
+
+.document-tab-close {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 5px;
+  border-radius: 7px;
+  color: var(--muted);
+  opacity: 0.55;
+  transition:
+    opacity 0.12s ease,
+    color 0.12s ease,
+    background 0.12s ease;
+}
+
+.document-tab:hover .document-tab-close,
+.document-tab.is-active .document-tab-close,
+.document-tab-close:focus-visible {
+  opacity: 1;
+}
+
+.document-tab-close:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}

@@ -1,0 +1,88 @@
+/* overlay.context-menu — 右键菜单 */
+.context-menu {
+  position: fixed;
+  z-index: 140;
+  min-width: 196px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--panel-strong);
+  box-shadow: 0 16px 44px rgba(20, 15, 10, 0.2);
+  animation: menuIn 0.12s ease;
+}
+
+.context-menu-entry {
+  position: relative;
+}
+
+.context-menu-chevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.context-menu.context-submenu {
+  position: absolute;
+  top: -5px;
+  z-index: 1;
+}
+
+.context-menu.context-submenu.is-right {
+  left: calc(100% + 4px);
+}
+
+.context-menu.context-submenu.is-left {
+  right: calc(100% + 4px);
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 31px;
+  padding: 0 9px;
+  border-radius: 6px;
+  color: var(--text-soft);
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.context-menu-item:hover,
+.context-menu-item:focus-visible {
+  color: var(--text);
+  background: var(--surface-2);
+  outline: none;
+}
+
+.context-menu-item.is-danger {
+  color: var(--danger);
+}
+
+.context-menu-item.is-danger:hover,
+.context-menu-item.is-danger:focus-visible {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.context-menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.context-menu-item.is-danger .context-menu-icon {
+  color: var(--danger);
+}
+
+.context-menu-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border);
+}

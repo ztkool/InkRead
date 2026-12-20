@@ -1,0 +1,78 @@
+/* system.boot-fatal — 启动与异常页 */
+.boot-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.boot-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.boot-copy strong {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 650;
+}
+
+.boot-copy span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.fatal-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.fatal-card {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 14px;
+  width: min(440px, 100%);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+.fatal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.fatal-card h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.fatal-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}

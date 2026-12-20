@@ -1,0 +1,54 @@
+{
+  "name": "smart-markdown-reader",
+  "productName": "InkRead",
+  "version": "1.0.0",
+  "description": "墨读（InkRead）：本地 Markdown 阅读与所见即所得编辑工具。Electron + React + SQLite，配置与会话保存在 .db 文件中。",
+  "author": "ztkool",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "postinstall": "node scripts/brand-dev-app.cjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "start": "npm run build && node scripts/start.cjs",
+    "start:built": "node scripts/start.cjs",
+    "dist": "npm run build && electron-builder",
+    "dist:mac": "npm run build && electron-builder --mac dmg --x64",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "test": "node --test",
+    "smoke": "npm run build && node scripts/smoke.cjs"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "@milkdown/crepe": "^7.26.0",
+    "@milkdown/kit": "^7.26.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "dompurify": "^3.5.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^1.94.0",
+    "markdown-it": "^15.1.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^13.0.0",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

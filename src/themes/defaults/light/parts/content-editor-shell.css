@@ -1,0 +1,71 @@
+/* content.editor — 编辑器变量与视图外框 */
+.milkdown {
+  --crepe-color-background: transparent;
+  --crepe-color-on-background: var(--text);
+  --crepe-color-surface: var(--panel-strong);
+  --crepe-color-surface-low: var(--surface-2);
+  --crepe-color-on-surface: var(--text);
+  --crepe-color-on-surface-variant: var(--text-soft);
+  --crepe-color-outline: var(--muted);
+  --crepe-color-primary: var(--accent);
+  --crepe-color-secondary: var(--surface-2);
+  --crepe-color-on-secondary: var(--text);
+  --crepe-color-inverse: var(--text);
+  --crepe-color-on-inverse: var(--bg);
+  --crepe-color-inline-code: var(--accent-strong);
+  --crepe-color-error: var(--danger);
+  --crepe-color-hover: var(--surface-2);
+  --crepe-color-selected: var(--selection);
+  --crepe-color-inline-area: var(--surface-2);
+
+  --crepe-base-font-size: var(--reader-font-size, 17px);
+  --crepe-font-title: var(--markdown-heading-font, var(--markdown-font, var(--reading-font, var(--font-serif))));
+  --crepe-font-default: var(--markdown-font, var(--reading-font, var(--font-serif)));
+  --crepe-font-code: var(--font-mono);
+  --crepe-shadow-1: var(--shadow-sm);
+  --crepe-shadow-2: var(--shadow-md);
+  --crepe-editor-focus-outline: none;
+}
+
+.editor-shell {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--theme-scope-bg, transparent);
+}
+
+.editor-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.editor-document {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 38px 48px 110px;
+}
+
+.editor-mount {
+  min-height: 58vh;
+}
+
+.editor-frontmatter {
+  margin-bottom: 26px;
+}
+
+.editor-frontmatter .frontmatter-card {
+  margin-bottom: 0;
+}
+
+.editor-frontmatter-note {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,73 @@
+/* chrome.toolbar — 顶栏 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex: 0 0 54px;
+  gap: 10px;
+  height: 54px;
+  padding: 0 14px;
+  z-index: 20;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.app[data-platform='darwin'] .toolbar {
+  padding-left: 84px;
+}
+
+.toolbar-start,
+.toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toolbar-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-brand {
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.toolbar .icon-button {
+  -webkit-app-region: no-drag;
+}
+
+.toolbar-save-status {
+  min-width: 46px;
+  margin-right: 3px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.toolbar-save-status.is-dirty {
+  color: var(--accent-strong);
+}
+
+.toolbar-save-status.is-error {
+  color: var(--danger);
+}

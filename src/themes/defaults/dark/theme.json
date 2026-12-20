@@ -1,0 +1,13 @@
+{
+  "name": "默认深色",
+  "description": "墨读内置深色基础配色；部件样式继承默认浅色",
+  "version": "2.2.0",
+  "seedRevision": 4,
+  "extends": "light",
+  "parts": {
+    "base.tokens": ["theme.css"],
+    "overlay.settings": ["parts/overlay-settings-dark.css"],
+    "overlay.file-dialog": ["parts/overlay-file-dialog-dark.css"],
+    "overlay.drop": ["parts/overlay-drop-dark.css"]
+  }
+}

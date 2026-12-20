@@ -1,0 +1,124 @@
+/* content.source-editor — 源码视图 */
+.source-editor-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--theme-scope-bg, transparent);
+}
+
+.source-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 18px 48px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.source-editor-caption {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.source-editor-title {
+  color: var(--text-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.source-editor-meta {
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.source-editor-meta::before {
+  margin: 0 8px;
+  color: var(--border-strong);
+  content: '·';
+}
+
+.source-editor-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.source-editor-switch:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent-strong);
+  background: var(--accent-softer);
+}
+
+.source-editor-switch:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.source-editor-switch kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  background: var(--surface-2);
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.source-editor-input {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 22px max(48px, calc((100% - var(--content-width)) / 2 + 48px)) 80px;
+  border: 0;
+  outline: none;
+  resize: none;
+  color: var(--text);
+  background: transparent;
+  caret-color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: calc(var(--reader-font-size) * 0.86);
+  line-height: 1.75;
+  letter-spacing: 0;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.source-editor-input::selection {
+  background: var(--selection);
+}

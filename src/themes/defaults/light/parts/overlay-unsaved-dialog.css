@@ -1,0 +1,8 @@
+/* overlay.unsaved-dialog — 未保存确认弹窗 */
+.unsaved-dialog {
+  width: min(500px, 100%);
+}
+
+.unsaved-dialog .action-dialog-actions {
+  flex-wrap: wrap;
+}
